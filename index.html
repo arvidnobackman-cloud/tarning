@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<style>
+  body {
+    text-align: center;
+    background: darkgreen;
+    color: white;
+    font-family: sans-serif;
+  }
+  #tärning {
+    font-size: 150px;
+  }
+  button {
+    font-size: 40px;
+    padding: 10px 40px;
+    border-radius: 20px;
+  }
+</style>
+<body>
+  <h1>Min tärning</h1>
+  <p id="tärning">🎲</p>
+    <button onclick="slå()">Slå!</button>
+      <script>
+        function slå() {
+      let sidor = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      let gånger = 0;
+      let snurr = setInterval(function() {
+        let tal = Math.floor(Math.random() * 6) + 1;
+        document.getElementById("tärning").textContent = sidor[tal - 1];
+        gånger = gånger + 1;
+        if (gånger == 10) {
+          clearInterval(snurr);
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html><meta name="viewport" content="width=device-width, initial-scale=1">
